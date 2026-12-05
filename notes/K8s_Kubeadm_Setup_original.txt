@@ -21,6 +21,7 @@
 # sudo apt-get update
 # sudo apt-get install -y kubelet kubeadm kubectl
 # sudo apt-mark hold kubelet kubeadm kubectl
+# sudo swapoff -a && sed -i '/\sswap\s/ s/^#*/#/' /etc/fstab && systemctl mask swap.img.swap
 
 2. On Control Plane:
 # sudo kubeadm init --pod-network-cidr=10.244.0.0/16
@@ -39,6 +40,7 @@
 # kubectl get nodes
 # kubectl get pods -A
 # kubeadm token create --print-join-command
+# swapoff -a && sed -i '/\sswap\s/ s/^#*/#/' /etc/fstab && systemctl mask swap.img.swap
 
 3. On Worker Nodes:
 Output of -> (#kubeadm token create --print-join-command) command will be pasted on worker node with root privilege. 
@@ -53,3 +55,5 @@ Output of -> (#kubeadm token create --print-join-command) command will be pasted
 # systemctl status kubelet -> Worker -> Kubelet service status
 # systemctl status containerd -> Worker -> Container runtime status
 
+Note: You me see sometimes the control plane & worker is working only after you write -> swapoff -a
+To fix it (On Every Node): swapoff -a && sed -i '/\sswap\s/ s/^#*/#/' /etc/fstab && systemctl mask swap.img.swap
